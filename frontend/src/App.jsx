@@ -158,6 +158,7 @@ const [predictingId, setPredictingId] = useState(null);
   }
 };
 
+
   const handleDelete = async (id) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this customer?"
