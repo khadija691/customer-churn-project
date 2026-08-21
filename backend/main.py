@@ -7,10 +7,6 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-MODEL_PATH = "model/churn_model.pkl"
-
-model = joblib.load(MODEL_PATH)
-
 # ---------------------------------------------------------
 # APP
 # ---------------------------------------------------------
@@ -28,8 +24,9 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
+   allow_origins=[
+    "http://localhost:5173",
+    "https://customer-churn-project-sigma.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
